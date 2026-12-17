@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TagesThema – ein Thema pro Tag</title>
+<title>DailyTopic – one topic a day</title>
 <style>
   :root{
     --paper:#f5f1e8;
@@ -120,152 +120,152 @@
 <div class="wrap">
 
   <header>
-    <div class="brand">Tages<span>Thema</span></div>
-    <div class="streak">🔥 <b id="streak">0</b> Tage Serie</div>
+    <div class="brand">Daily<span>Topic</span></div>
+    <div class="streak">🔥 <b id="streak">0</b> day streak</div>
   </header>
 
   <section class="intro">
-    <h1>Ein Thema pro Tag.</h1>
-    <p>Jeden Tag ein zufälliges Thema aus Geschichte, Philosophie, Naturwissenschaften, Psychologie, Literatur oder Sprachen. Ein paar Minuten lesen, eine Frage mitnehmen, gelernt markieren.</p>
+    <h1>One topic a day.</h1>
+    <p>Each day a random topic from history, philosophy, science, psychology, literature, or languages. Read for a few minutes, take one question with you, mark it learned.</p>
   </section>
 
-  <nav class="chips" id="chips" aria-label="Kategorie wählen"></nav>
+  <nav class="chips" id="chips" aria-label="Choose category"></nav>
 
   <article class="card" id="card">
     <div class="card-top">
-      <span class="badge" id="badge">Geschichte</span>
+      <span class="badge" id="badge">History</span>
       <span class="date" id="dateLabel"></span>
     </div>
     <h2 id="title"></h2>
     <p class="teaser" id="teaser"></p>
     <div class="prompts">
-      <h3>Zum Einstieg</h3>
+      <h3>To get started</h3>
       <ul id="prompts"></ul>
     </div>
     <div class="links" id="links"></div>
     <div class="actions">
-      <button class="btn" id="draw">Neues Thema</button>
-      <button class="btn ghost" id="daily">Thema des Tages</button>
+      <button class="btn" id="draw">New topic</button>
+      <button class="btn ghost" id="daily">Today's topic</button>
       <button class="btn ghost" id="learned"></button>
     </div>
   </article>
 
   <section class="notes">
-    <label for="notes">Notizen zu diesem Thema</label>
-    <textarea id="notes" placeholder="Was nehme ich mit? Welche Frage bleibt offen?"></textarea>
+    <label for="notes">Notes on this topic</label>
+    <textarea id="notes" placeholder="What do I take away? Which question remains open?"></textarea>
   </section>
 
   <section class="stats">
-    <div class="stat"><b id="statTotal">0</b><span>Themen gelernt</span></div>
-    <div class="stat"><b id="statStreak">0</b><span>Tage in Folge</span></div>
+    <div class="stat"><b id="statTotal">0</b><span>topics learned</span></div>
+    <div class="stat"><b id="statStreak">0</b><span>days in a row</span></div>
     <div class="stat">
-      <b id="statCats">0 / 6</b><span>Kategorien</span>
+      <b id="statCats">0 / 6</b><span>categories</span>
       <div class="cat-counts" id="catCounts"></div>
     </div>
   </section>
 
   <section class="history">
-    <h2>Zuletzt gelernt</h2>
+    <h2>Recently learned</h2>
     <ul id="history"></ul>
   </section>
 
-  <footer>Läuft komplett lokal im Browser. Deine Auswahl und Notizen bleiben auf diesem Gerät.</footer>
+  <footer>Runs entirely in your browser. Your selections and notes stay on this device.</footer>
 </div>
 
 <script>
 const CATEGORIES = [
-  { id:'geschichte',      name:'Geschichte',      color:'#a1591f', soft:'#f6e8d6' },
-  { id:'philosophie',     name:'Philosophie',     color:'#5b4b9b', soft:'#ece7f8' },
-  { id:'naturwissenschaft',name:'Naturwissenschaften', color:'#1d6a7a', soft:'#ddf0f2' },
-  { id:'psychologie',     name:'Psychologie',     color:'#a33b5e', soft:'#f9e3ea' },
-  { id:'literatur',       name:'Literatur',       color:'#7a5a1f', soft:'#f4ecd8' },
-  { id:'sprachen',        name:'Sprachen',        color:'#2f6b3a', soft:'#e3f0e3' }
+  { id:'geschichte',       name:'History',            color:'#a1591f', soft:'#f6e8d6' },
+  { id:'philosophie',      name:'Philosophy',         color:'#5b4b9b', soft:'#ece7f8' },
+  { id:'naturwissenschaft',name:'Natural Sciences',   color:'#1d6a7a', soft:'#ddf0f2' },
+  { id:'psychologie',      name:'Psychology',         color:'#a33b5e', soft:'#f9e3ea' },
+  { id:'literatur',        name:'Literature',         color:'#7a5a1f', soft:'#f4ecd8' },
+  { id:'sprachen',         name:'Languages',          color:'#2f6b3a', soft:'#e3f0e3' }
 ];
 
 const TOPICS = [
-  // Geschichte
-  { id:'g1', cat:'geschichte', title:'Die Neolithische Revolution', teaser:'Vor rund 12.000 Jahren wurden Menschen sesshaft, begannen Ackerbau und Viehzucht – einer der tiefsten Einschnitte der Menschheitsgeschichte.', prompts:['Warum war die Sesshaftwerdung riskant?','Welche Folgen hatte der Ackerbau für Gesellschaft und Gesundheit?'] },
-  { id:'g2', cat:'geschichte', title:'Der Codex Hammurabi', teaser:'Eine der ältesten erhaltenen Gesetzessammlungen der Welt, um 1750 v. Chr. in Babylon aufgeschrieben – auf einer steinernen Stele.', prompts:['Was verrät das Prinzip „Auge um Auge“ über die damalige Gesellschaft?','Wie unterscheidet sich dieses Rechtsverständnis von modernem Recht?'] },
-  { id:'g3', cat:'geschichte', title:'Athen und die Erfindung der Demokratie', teaser:'Im 5. Jahrhundert v. Chr. entstand in Athen eine Ordnung, in der Bürger direkt über Politik entschieden – mit radikalen Neuerungen und klaren Grenzen.', prompts:['Wer war in Athen eigentlich wahlberechtigt?','Welche Elemente der attischen Demokratie leben heute weiter?'] },
-  { id:'g4', cat:'geschichte', title:'Der Fall Roms', teaser:'476 n. Chr. endete das Weströmische Reich – doch „der Untergang“ war kein einzelner Tag, sondern ein langer Prozess mit vielen Ursachen.', prompts:['Welche Erklärungen gibt es für das Ende Westroms?','Warum ist „Untergang“ vielleicht das falsche Wort?'] },
-  { id:'g5', cat:'geschichte', title:'Die Hanse', teaser:'Ein Handelsbund von Kaufleuten und Städten beherrschte über Jahrhunderte den Ostsee- und Nordseehandel – ohne Staat, ohne Armee, aber mit viel Macht.', prompts:['Wie funktionierte ein Handelsbund ohne Staat?','Welche Rolle spielte Lübeck?'] },
-  { id:'g6', cat:'geschichte', title:'Buchdruck und Reformation', teaser:'Um 1450 machte Gutenberg Texte massenhaft verfügbar. Wenige Jahrzehnte später verbreiteten sich Luthers Schriften schneller, als die Kirche reagieren konnte.', prompts:['Warum beschleunigte der Buchdruck die Reformation?','Was bedeutete die neue Medienlandschaft für Macht und Kirche?'] },
-  { id:'g7', cat:'geschichte', title:'Die Französische Revolution', teaser:'1789 begann in Frankreich ein Umbruch, der Europa veränderte – getragen von Ideen der Aufklärung und getrieben von sozialer Not.', prompts:['Welche Ideen trugen die Revolution?','Wann kippte die Freiheit in Terror?'] },
-  { id:'g8', cat:'geschichte', title:'Industrialisierung und soziale Frage', teaser:'Fabriken, Dampfmaschinen, Landflucht: Im 19. Jahrhundert entstand eine neue Arbeitswelt – und mit ihr die „soziale Frage“.', prompts:['Wie veränderte die Fabrik das Leben der Arbeiter?','Welche Antworten fand die Gesellschaft auf die soziale Frage?'] },
-  { id:'g9', cat:'geschichte', title:'Ursachen des Ersten Weltkriegs', teaser:'1914 eskalierten Bündnisse, Wettrüsten und Krisen zu einem Weltkrieg – bis heute streiten Historiker über die Gewichte der Ursachen.', prompts:['Welche Rolle spielten Bündnisse und Wettrüsten?','War der Krieg unvermeidlich?'] },
-  { id:'g10', cat:'geschichte', title:'Die Weimarer Republik', teaser:'Deutschlands erste Demokratie (1919–1933) war von Anfang an belastet – durch Kriegsfolgen, Krisen und Gegner in den eigenen Reihen.', prompts:['Warum war die erste deutsche Demokratie so fragil?','Welche Chancen hatte sie?'] },
-  { id:'g11', cat:'geschichte', title:'Die Unabhängigkeit Indiens', teaser:'1947 endete die britische Kolonialherrschaft – nach Jahrzehnten des Widerstands, geprägt von Gandhis Strategie des zivilen Ungehorsams.', prompts:['Wie funktionierte Gandhis ziviler Ungehorsam?','Welche Konflikte brachte die Unabhängigkeit mit sich?'] },
-  { id:'g12', cat:'geschichte', title:'Die europäische Integration', teaser:'Aus der Katastrophe des Zweiten Weltkriegs entstand ein Projekt, das mit Kohle und Stahl begann und heute 27 Staaten umfasst.', prompts:['Warum begann Europa mit Kohle und Stahl?','Wo steht die EU heute zwischen Vertiefung und Erweiterung?'] },
+  // History
+  { id:'g1', cat:'geschichte', title:'The Neolithic Revolution', teaser:'About 12,000 years ago humans settled down and began farming and herding — one of the deepest turning points in human history.', prompts:['Why was settling down risky?','What effects did farming have on society and health?'] },
+  { id:'g2', cat:'geschichte', title:'The Code of Hammurabi', teaser:'One of the oldest surviving law codes in the world, written down in Babylon around 1750 BCE on a stone stele.', prompts:['What does "an eye for an eye" reveal about that society?','How does this idea of justice differ from modern law?'] },
+  { id:'g3', cat:'geschichte', title:'Athens and the Birth of Democracy', teaser:'In the 5th century BCE Athens developed a system in which citizens decided politics directly — with radical innovations and clear limits.', prompts:['Who was actually allowed to vote in Athens?','Which elements of Athenian democracy live on today?'] },
+  { id:'g4', cat:'geschichte', title:'The Fall of Rome', teaser:'The Western Roman Empire ended in 476 CE — but "the fall" was not a single day, rather a long process with many causes.', prompts:['What explanations exist for the end of the Western Roman Empire?','Why might "collapse" be the wrong word?'] },
+  { id:'g5', cat:'geschichte', title:'The Hanseatic League', teaser:'A network of merchants and cities dominated trade in the Baltic and North Sea for centuries — without a state or army, but with great power.', prompts:['How did a trade league work without a state?','What role did Lübeck play?'] },
+  { id:'g6', cat:'geschichte', title:'Printing Press and Reformation', teaser:'Around 1450 Gutenberg made texts widely available. A few decades later Luther\'s writings spread faster than the Church could respond.', prompts:['Why did printing accelerate the Reformation?','What did the new media landscape mean for power and the Church?'] },
+  { id:'g7', cat:'geschichte', title:'The French Revolution', teaser:'In 1789 an upheaval began in France that changed Europe — driven by Enlightenment ideas and fueled by social hardship.', prompts:['Which ideas carried the Revolution?','When did liberty turn into terror?'] },
+  { id:'g8', cat:'geschichte', title:'Industrialization and the Social Question', teaser:'Factories, steam engines, rural flight: the 19th century created a new world of work — and with it the "social question".', prompts:['How did factory work change people\'s lives?','How did society respond to the social question?'] },
+  { id:'g9', cat:'geschichte', title:'Causes of World War I', teaser:'In 1914 alliances, arms races, and crises escalated into a world war — historians still debate the weight of each cause.', prompts:['What role did alliances and militarization play?','Was the war inevitable?'] },
+  { id:'g10', cat:'geschichte', title:'The Weimar Republic', teaser:"Germany's first democracy (1919–1933) was burdened from the start by the aftermath of war, crises, and opponents within.", prompts:['Why was Germany\'s first democracy so fragile?','What chances did it have?'] },
+  { id:'g11', cat:'geschichte', title:"India's Independence", teaser:"In 1947 British colonial rule ended after decades of resistance shaped by Gandhi's strategy of nonviolent civil disobedience.", prompts:['How did Gandhi\'s nonviolent resistance work?','What conflicts came with independence?'] },
+  { id:'g12', cat:'geschichte', title:'European Integration', teaser:'Out of the catastrophe of World War II grew a project that began with coal and steel and now includes 27 states.', prompts:['Why did Europe start with coal and steel?','Where does the EU stand today between deepening and enlargement?'] },
 
-  // Philosophie
-  { id:'p1', cat:'philosophie', title:'Sokrates und die Mäeutik', teaser:'Sokrates verstand sich als Hebamme des Denkens: Durch Fragen half er anderen, Erkenntnisse selbst zur Welt zu bringen.', prompts:['Was bedeutet „Hebammenkunst“ im Denken?','Warum hat Sokrates selbst nichts geschrieben?'] },
-  { id:'p2', cat:'philosophie', title:'Platons Höhlengleichnis', teaser:'Menschen sehen nur Schatten an einer Wand und halten sie für die Wirklichkeit – bis einer sich befreit und das Licht erkennt.', prompts:['Was symbolisieren die Schatten an der Wand?','Was ist die Rolle des Philosophen in diesem Bild?'] },
-  { id:'p3', cat:'philosophie', title:'Aristoteles und die Tugendethik', teaser:'Nicht Regeln, sondern Charaktereigenschaften stehen im Zentrum: Gut handelt, wer zwischen zwei Extremen die rechte Mitte findet.', prompts:['Was heißt „die Mitte“ bei Aristoteles?','Wie wird man nach Aristoteles ein guter Mensch?'] },
-  { id:'p4', cat:'philosophie', title:'Der Stoizismus', teaser:'Die Stoa lehrt, nur das zu beeinflussen, was in unserer Macht steht – und den Rest gelassen hinzunehmen.', prompts:['Was kann ich kontrollieren – und was nicht?','Ist Gelassenheit Gleichgültigkeit?'] },
-  { id:'p5', cat:'philosophie', title:'Descartes und der methodische Zweifel', teaser:'Descartes zweifelte an allem, was sich bezweifeln lässt – um auf einem einzigen sicheren Fundament neu aufzubauen.', prompts:['Warum zweifelt Descartes an allem?','Was bleibt nach dem radikalen Zweifel übrig?'] },
-  { id:'p6', cat:'philosophie', title:'Kants kategorischer Imperativ', teaser:'Handle so, dass die Maxime deines Handelns zum allgemeinen Gesetz werden könnte – Kants berühmter Prüfstein der Moral.', prompts:['Was unterscheidet hypothetische und kategorische Imperative?','Wie prüft man eine Maxime?'] },
-  { id:'p7', cat:'philosophie', title:'Der Utilitarismus', teaser:'Eine Handlung ist gut, wenn sie das größtmögliche Glück der größten Zahl erzeugt – eine einfache Formel mit schwierigen Folgen.', prompts:['Was ist mit „größtem Glück der größten Zahl“ gemeint?','Welche Probleme hat das Nützlichkeitsprinzip?'] },
-  { id:'p8', cat:'philosophie', title:'Nietzsches Umwertung der Werte', teaser:'Nietzsche stellte die überlieferte Moral radikal infrage und forderte den Menschen auf, eigene Werte zu schaffen.', prompts:['Was kritisiert Nietzsche an der Moral?','Was bedeutet der „Übermensch“ – und was nicht?'] },
-  { id:'p9', cat:'philosophie', title:'Sartre und der Existenzialismus', teaser:'„Der Mensch ist zur Freiheit verurteilt“: Erst existieren wir, dann bestimmen wir durch unsere Entscheidungen, wer wir sind.', prompts:['Warum ist der Mensch „zur Freiheit verurteilt“?','Was heißt „Existenz vor Essenz“?'] },
-  { id:'p10', cat:'philosophie', title:'Wittgenstein und die Sprachspiele', teaser:'Bedeutung entsteht im Gebrauch: Sprache funktioniert in unterschiedlichen „Spielen“, die eigenen Regeln folgen.', prompts:['Was bedeutet „Die Grenzen meiner Sprache sind die Grenzen meiner Welt“?','Wie verändert Sprache das Denken?'] },
-  { id:'p11', cat:'philosophie', title:'Rawls: Schleier des Nichtwissens', teaser:'Gerecht sind Regeln, denen man zustimmen würde, ohne zu wissen, welche Rolle man selbst in der Gesellschaft spielt.', prompts:['Was ist ein fairer Gesellschaftsvertrag?','Wie funktioniert das Gedankenexperiment?'] },
-  { id:'p12', cat:'philosophie', title:'Hannah Arendt und das Denken', teaser:'Arendt prägte den Begriff der „Banalität des Bösen“ – und betonte, wie wichtig eigenständiges Denken für politische Verantwortung ist.', prompts:['Was meint „Banalität des Bösen“?','Warum ist Denken für Arendt politisch?'] },
+  // Philosophy
+  { id:'p1', cat:'philosophie', title:'Socrates and the Socratic Method', teaser:'Socrates saw himself as a midwife of thought: through questions he helped others bring their own insights into the world.', prompts:['What does "midwifery" mean in thinking?','Why did Socrates himself write nothing down?'] },
+  { id:'p2', cat:'philosophie', title:"Plato's Allegory of the Cave", teaser:'People see only shadows on a wall and take them for reality — until one breaks free and recognizes the light.', prompts:['What do the shadows on the wall symbolize?','What is the philosopher\'s role in this image?'] },
+  { id:'p3', cat:'philosophie', title:'Aristotle and Virtue Ethics', teaser:'Not rules but character traits are central: a good person finds the right middle between two extremes.', prompts:['What does "the mean" mean for Aristotle?','How does one become a good person, according to Aristotle?'] },
+  { id:'p4', cat:'philosophie', title:'Stoicism', teaser:'Stoicism teaches us to influence only what is within our power — and to meet the rest with calm acceptance.', prompts:['What can I control — and what not?','Is calm acceptance the same as indifference?'] },
+  { id:'p5', cat:'philosophie', title:'Descartes and Methodical Doubt', teaser:'Descartes doubted everything that could be doubted — in order to rebuild on a single certain foundation.', prompts:['Why does Descartes doubt everything?','What remains after radical doubt?'] },
+  { id:'p6', cat:'philosophie', title:"Kant's Categorical Imperative", teaser:'Act only according to a maxim you could will to become a universal law — Kant\'s famous test of morality.', prompts:['What distinguishes hypothetical and categorical imperatives?','How do you test a maxim?'] },
+  { id:'p7', cat:'philosophie', title:'Utilitarianism', teaser:'An action is good if it produces the greatest happiness for the greatest number — a simple formula with difficult consequences.', prompts:['What is meant by "the greatest happiness for the greatest number"?','What problems does the principle of utility have?'] },
+  { id:'p8', cat:'philosophie', title:"Nietzsche's Revaluation of Values", teaser:'Nietzsche radically questioned inherited morality and challenged humans to create their own values.', prompts:['What does Nietzsche criticize about morality?','What does the "Übermensch" mean — and not mean?'] },
+  { id:'p9', cat:'philosophie', title:'Sartre and Existentialism', teaser:'"Man is condemned to be free": we exist first, then define who we are through our choices.', prompts:['Why is a person "condemned to be free"?','What does "existence precedes essence" mean?'] },
+  { id:'p10', cat:'philosophie', title:'Wittgenstein and Language Games', teaser:'Meaning arises in use: language works in different "games" that follow their own rules.', prompts:['What does "the limits of my language mean the limits of my world" mean?','How does language shape thinking?'] },
+  { id:'p11', cat:'philosophie', title:"Rawls: The Veil of Ignorance", teaser:'Rules are just if you would agree to them without knowing what position you would hold in society.', prompts:['What is a fair social contract?','How does this thought experiment work?'] },
+  { id:'p12', cat:'philosophie', title:'Hannah Arendt and Thinking', teaser:'Arendt coined "the banality of evil" — and stressed how important independent thinking is for political responsibility.', prompts:['What does "the banality of evil" mean?','Why is thinking political for Arendt?'] },
 
-  // Naturwissenschaften
-  { id:'n1', cat:'naturwissenschaft', title:'Evolution durch natürliche Selektion', teaser:'Nicht der Stärkste setzt sich durch, sondern wer mit seinen Merkmalen besser in seine Umwelt passt und Nachkommen hat.', prompts:['Warum ist Variation die Grundlage der Selektion?','Was ist das Missverständnis vom „Fortschritt“ in der Evolution?'] },
-  { id:'n2', cat:'naturwissenschaft', title:'DNA und Vererbung', teaser:'Die Doppelhelix speichert Baupläne in vier Buchstaben – und gibt sie mit erstaunlicher Präzision, aber nicht fehlerfrei, weiter.', prompts:['Wie wird Information in DNA gespeichert?','Was sind Gene – und was nicht?'] },
-  { id:'n3', cat:'naturwissenschaft', title:'Photosynthese', teaser:'Pflanzen verwandeln Licht, Wasser und CO₂ in Zucker und Sauerstoff – die Grundlage fast allen Lebens auf der Erde.', prompts:['Wie wird Licht zu chemischer Energie?','Warum ist Photosynthese die Basis fast allen Lebens?'] },
-  { id:'n4', cat:'naturwissenschaft', title:'Gravitation und Raumzeit', teaser:'Masse krümmt den Raum, und was wir als Schwerkraft erleben, ist Bewegung auf gekrümmten Bahnen – Einsteins Bild der Gravitation.', prompts:['Was bedeutet „Masse krümmt Raumzeit“?','Wie unterscheidet sich Einsteins Bild von Newton?'] },
-  { id:'n5', cat:'naturwissenschaft', title:'Quantenmechanik: das Doppelspaltexperiment', teaser:'Ein Elektron verhält sich je nach Messung wie eine Welle oder wie ein Teilchen – eines der rätselhaftesten Ergebnisse der Physik.', prompts:['Was zeigt das Doppelspaltexperiment?','Was bedeutet Welle-Teilchen-Dualismus?'] },
-  { id:'n6', cat:'naturwissenschaft', title:'Entropie und Thermodynamik', teaser:'Energie geht nicht verloren, aber sie wird unordentlicher – der zweite Hauptsatz beschreibt, warum Prozesse eine Richtung haben.', prompts:['Warum kann Entropie in einem abgeschlossenen System nicht abnehmen?','Was ist der Unterschied zwischen Energie und Entropie?'] },
-  { id:'n7', cat:'naturwissenschaft', title:'Elektromagnetismus', teaser:'Strom erzeugt Magnetfelder, bewegte Magnete erzeugen Strom – und Licht ist eine elektromagnetische Welle.', prompts:['Was verbindet Strom und Magnetismus?','Wie entsteht Licht als elektromagnetische Welle?'] },
-  { id:'n8', cat:'naturwissenschaft', title:'Das Periodensystem', teaser:'Die Anordnung der Elemente ist keine willkürliche Liste, sondern folgt dem Aufbau der Elektronenhüllen – und erklärt chemisches Verhalten.', prompts:['Warum stehen Elemente in Gruppen?','Was sagt die Elektronenkonfiguration über chemisches Verhalten?'] },
-  { id:'n9', cat:'naturwissenschaft', title:'Klimasystem und Treibhauseffekt', teaser:'Gase in der Atmosphäre halten Wärme zurück – ohne sie wäre die Erde eiskalt, mit zu viel davon heizt sie sich auf.', prompts:['Wie funktioniert der natürliche Treibhauseffekt?','Warum reicht ein einzelnes Wetterereignis nicht als Klimabeweis?'] },
-  { id:'n10', cat:'naturwissenschaft', title:'Plattentektonik', teaser:'Kontinente driften auf starren Platten über den Erdmantel – daher kommen Gebirge, Erdbeben und Vulkane.', prompts:['Warum bewegen sich Kontinente?','Wie entstehen Erdbeben und Gebirge?'] },
-  { id:'n11', cat:'naturwissenschaft', title:'Das Immunsystem', teaser:'Ein vielschichtiges Verteidigungssystem unterscheidet ständig zwischen „selbst“ und „fremd“ – und lernt dabei dazu.', prompts:['Wie unterscheidet der Körper „selbst“ und „fremd“?','Was passiert bei einer Impfung?'] },
-  { id:'n12', cat:'naturwissenschaft', title:'Neurobiologie des Lernens', teaser:'Lernen verändert die Verbindungen zwischen Nervenzellen – Wiederholung, Pausen und Schlaf spielen dabei eine zentrale Rolle.', prompts:['Was passiert im Gehirn beim Lernen?','Warum hilft Wiederholung mit Pausen?'] },
+  // Natural Sciences
+  { id:'n1', cat:'naturwissenschaft', title:'Evolution by Natural Selection', teaser:"It is not the strongest that survives, but whoever fits their environment better and has offspring.", prompts:['Why is variation the basis of selection?','What is the misconception of "progress" in evolution?'] },
+  { id:'n2', cat:'naturwissenschaft', title:'DNA and Heredity', teaser:'The double helix stores blueprints in four letters — and passes them on with astonishing precision, but not without error.', prompts:['How is information stored in DNA?','What are genes — and what are they not?'] },
+  { id:'n3', cat:'naturwissenschaft', title:'Photosynthesis', teaser:'Plants turn light, water, and CO₂ into sugar and oxygen — the foundation of almost all life on Earth.', prompts:['How is light turned into chemical energy?','Why is photosynthesis the basis of almost all life?'] },
+  { id:'n4', cat:'naturwissenschaft', title:'Gravity and Spacetime', teaser:'Mass curves space, and what we feel as gravity is motion along curved paths — Einstein\'s picture of gravitation.', prompts:['What does "mass curves spacetime" mean?','How does Einstein\'s picture differ from Newton\'s?'] },
+  { id:'n5', cat:'naturwissenschaft', title:'Quantum Mechanics: The Double-Slit Experiment', teaser:'An electron behaves like a wave or a particle depending on measurement — one of the most puzzling results in physics.', prompts:['What does the double-slit experiment show?','What does wave–particle duality mean?'] },
+  { id:'n6', cat:'naturwissenschaft', title:'Entropy and Thermodynamics', teaser:'Energy is not lost, but it becomes more disordered — the second law describes why processes have a direction.', prompts:['Why can entropy not decrease in a closed system?','What is the difference between energy and entropy?'] },
+  { id:'n7', cat:'naturwissenschaft', title:'Electromagnetism', teaser:'Electric current creates magnetic fields, moving magnets create current — and light is an electromagnetic wave.', prompts:['What connects electricity and magnetism?','How does light arise as an electromagnetic wave?'] },
+  { id:'n8', cat:'naturwissenschaft', title:'The Periodic Table', teaser:'The arrangement of elements is not an arbitrary list but follows the structure of electron shells — and explains chemical behavior.', prompts:['Why are elements arranged in groups?','What does electron configuration say about chemical behavior?'] },
+  { id:'n9', cat:'naturwissenschaft', title:'The Climate System and the Greenhouse Effect', teaser:'Gases in the atmosphere trap heat — without them Earth would be frozen; with too much, it warms up.', prompts:['How does the natural greenhouse effect work?','Why is a single weather event not proof of climate change?'] },
+  { id:'n10', cat:'naturwissenschaft', title:'Plate Tectonics', teaser:'Continents drift on rigid plates over the mantle — this is why mountains, earthquakes, and volcanoes exist.', prompts:['Why do continents move?','How do earthquakes and mountains form?'] },
+  { id:'n11', cat:'naturwissenschaft', title:'The Immune System', teaser:'A layered defense system constantly distinguishes "self" from "foreign" — and learns as it goes.', prompts:['How does the body distinguish "self" from "foreign"?','What happens during vaccination?'] },
+  { id:'n12', cat:'naturwissenschaft', title:'The Neurobiology of Learning', teaser:'Learning changes the connections between neurons — repetition, breaks, and sleep play a central role.', prompts:['What happens in the brain when we learn?','Why does spaced repetition help?'] },
 
-  // Psychologie
-  { id:'ps1', cat:'psychologie', title:'Klassische Konditionierung', teaser:'Ein neutraler Reiz wird mit einer Reaktion verknüpft – Pawlows Hunde zeigten, wie Lernen durch Assoziation funktioniert.', prompts:['Wie entsteht eine konditionierte Reaktion?','Wo begegnet dir das im Alltag?'] },
-  { id:'ps2', cat:'psychologie', title:'Operante Konditionierung', teaser:'Verhalten wird durch seine Folgen geformt: Belohnung erhöht die Wahrscheinlichkeit, Bestrafung senkt sie – mit Nebenwirkungen.', prompts:['Wie wirken Verstärkung und Bestrafung?','Warum kann Belohnung schaden?'] },
-  { id:'ps3', cat:'psychologie', title:'Kognitive Dissonanz', teaser:'Wenn Überzeugungen und Handeln nicht zusammenpassen, entsteht ein unangenehmer Spannungszustand, den wir gern auflösen.', prompts:['Warum fühlt sich Widerspruch unangenehm an?','Wie reduzieren Menschen Dissonanz – oft unbewusst?'] },
-  { id:'ps4', cat:'psychologie', title:'Bindungstheorie', teaser:'Frühe Erfahrungen mit Bezugspersonen prägen, wie wir Nähe, Vertrauen und Trennung später erleben.', prompts:['Was sind die Bindungsmuster?','Wie wirkt frühe Bindung später?'] },
-  { id:'ps5', cat:'psychologie', title:'Piagets Entwicklungsstufen', teaser:'Kinder denken anders als Erwachsene – Piaget beschrieb, wie sich Denken in Stufen verändert.', prompts:['Was können Kinder in welcher Stufe?','Was wird an Piagets Modell kritisiert?'] },
-  { id:'ps6', cat:'psychologie', title:'Das Arbeitsgedächtnis', teaser:'Unser Kurzzeitspeicher hält nur wenige Informationen gleichzeitig präsent – das erklärt viele Grenzen beim Denken.', prompts:['Warum können wir nur wenige Dinge gleichzeitig halten?','Was hilft, Informationen zu behalten?'] },
-  { id:'ps7', cat:'psychologie', title:'Multitasking', teaser:'Echtes Multitasking ist selten: Meist wechseln wir schnell zwischen Aufgaben – und verlieren dabei Zeit und Qualität.', prompts:['Warum ist Multitasking oft nur schnelles Wechseln?','Welche Aufgaben eignen sich wirklich parallel?'] },
-  { id:'ps8', cat:'psychologie', title:'Selbstbestimmungstheorie', teaser:'Menschen sind intrinsisch motiviert, wenn sie Autonomie, Kompetenz und soziale Verbundenheit erleben.', prompts:['Was brauchen Menschen für intrinsische Motivation?','Wie hängen Autonomie, Kompetenz und Verbundenheit zusammen?'] },
-  { id:'ps9', cat:'psychologie', title:'Growth Mindset', teaser:'Wer Fähigkeiten als entwickelbar betrachtet, geht anders mit Herausforderungen um – so die Idee, die viel Forschung auslöste.', prompts:['Was besagt die Mindset-Forschung?','Wo wird der Effekt überschätzt?'] },
-  { id:'ps10', cat:'psychologie', title:'Stress und Cortisol', teaser:'Kurzfristig mobilisiert Stress Energie und Aufmerksamkeit – chronisch kann er Körper und Gehirn belasten.', prompts:['Was macht Stress kurzfristig mit dem Körper?','Wann wird Stress schädlich?'] },
-  { id:'ps11', cat:'psychologie', title:'Schlaf und Gedächtnis', teaser:'Im Schlaf werden Erlebnisse sortiert und gefestigt – Lernen ohne Schlaf ist deutlich weniger effektiv.', prompts:['Warum festigt Schlaf Erinnerungen?','Was passiert bei Schlafmangel?'] },
-  { id:'ps12', cat:'psychologie', title:'Konformität und Gehorsam', teaser:'Menschen passen sich Gruppen an und folgen Autoritäten oft weiter, als sie selbst erwarten würden.', prompts:['Warum passen sich Menschen Gruppen an?','Was sagen Milgram-Experimente – und was nicht?'] },
+  // Psychology
+  { id:'ps1', cat:'psychologie', title:'Classical Conditioning', teaser:"A neutral stimulus becomes linked to a response — Pavlov's dogs showed how learning through association works.", prompts:['How does a conditioned response form?','Where do you encounter this in everyday life?'] },
+  { id:'ps2', cat:'psychologie', title:'Operant Conditioning', teaser:'Behavior is shaped by its consequences: reward increases likelihood, punishment decreases it — with side effects.', prompts:['How do reinforcement and punishment work?','Why can rewards backfire?'] },
+  { id:'ps3', cat:'psychologie', title:'Cognitive Dissonance', teaser:'When beliefs and actions conflict, an uncomfortable tension arises that we are eager to resolve.', prompts:['Why does contradiction feel uncomfortable?','How do people reduce dissonance — often unconsciously?'] },
+  { id:'ps4', cat:'psychologie', title:'Attachment Theory', teaser:'Early experiences with caregivers shape how we experience closeness, trust, and separation later in life.', prompts:['What are the attachment styles?','How does early attachment affect us later?'] },
+  { id:'ps5', cat:'psychologie', title:"Piaget's Stages of Development", teaser:"Children think differently from adults — Piaget described how thinking changes in stages.", prompts:['What can children do at each stage?','What criticisms are made of Piaget\'s model?'] },
+  { id:'ps6', cat:'psychologie', title:'Working Memory', teaser:'Our short-term store holds only a few pieces of information at once — which explains many limits of thinking.', prompts:['Why can we hold only a few things at once?','What helps us retain information?'] },
+  { id:'ps7', cat:'psychologie', title:'Multitasking', teaser:'True multitasking is rare: most of the time we switch quickly between tasks — losing time and quality.', prompts:['Why is multitasking often just rapid switching?','Which tasks can actually be done in parallel?'] },
+  { id:'ps8', cat:'psychologie', title:'Self-Determination Theory', teaser:'People are intrinsically motivated when they experience autonomy, competence, and relatedness.', prompts:['What do people need for intrinsic motivation?','How are autonomy, competence, and relatedness connected?'] },
+  { id:'ps9', cat:'psychologie', title:'Growth Mindset', teaser:'People who see abilities as developable approach challenges differently — an idea that sparked much research.', prompts:['What does mindset research claim?','Where is the effect overstated?'] },
+  { id:'ps10', cat:'psychologie', title:'Stress and Cortisol', teaser:'In the short term stress mobilizes energy and attention — chronically it can burden body and brain.', prompts:['What does stress do to the body in the short term?','When does stress become harmful?'] },
+  { id:'ps11', cat:'psychologie', title:'Sleep and Memory', teaser:'During sleep experiences are sorted and consolidated — learning without sleep is much less effective.', prompts:['Why does sleep consolidate memories?','What happens with sleep deprivation?'] },
+  { id:'ps12', cat:'psychologie', title:'Conformity and Obedience', teaser:'People adapt to groups and follow authority far more than they would expect of themselves.', prompts:['Why do people conform to groups?','What do the Milgram experiments show — and not show?'] },
 
-  // Literatur
-  { id:'l1', cat:'literatur', title:'Ilias und Odyssee', teaser:'Homers Epen erzählen von Krieg, Irrfahrt und Heimkehr – und prägen bis heute, wie wir Geschichten erzählen.', prompts:['Was macht Homer bis heute relevant?','Was unterscheidet Epos und Roman?'] },
-  { id:'l2', cat:'literatur', title:'Sophokles: Antigone', teaser:'Ein Konflikt zwischen staatlichem Gesetz und familiärer Pflicht – die Tragödie stellt Fragen, die nie veralten.', prompts:['Welche Konflikte prägen die Tragödie?','Was ist das Wesen der Tragödie?'] },
-  { id:'l3', cat:'literatur', title:'Shakespeares Sonette', teaser:'154 Sonette über Liebe, Zeit und Vergänglichkeit – und eine Form, die bis heute Dichter herausfordert.', prompts:['Wie funktioniert ein Sonett?','Warum sind Shakespeares Sonette so wirkmächtig?'] },
-  { id:'l4', cat:'literatur', title:'Die Geburt des modernen Romans', teaser:'Vom Ritterepos zur bürgerlichen Erzählung: Der Roman wurde zur Form, in der sich moderne Gesellschaften selbst beschreiben.', prompts:['Wie entstand der Roman als bürgerliche Form?','Was macht Erzähltechnik aus?'] },
-  { id:'l5', cat:'literatur', title:'Die Romantik', teaser:'Sehnsucht, Natur, Innerlichkeit und die Überwindung der Grenzen von Vernunft – eine Bewegung, die Kunst und Lebensgefühl veränderte.', prompts:['Was ist das romantische Programm?','Warum ist Sehnsucht ein Grundmotiv?'] },
-  { id:'l6', cat:'literatur', title:'Realismus und Naturalismus', teaser:'Literatur wollte die Wirklichkeit zeigen – erst genau beobachtet, später mit wissenschaftlichem Anspruch und sozialer Härte.', prompts:['Was will realistische Literatur zeigen?','Wo stößt Realismus an seine Grenzen?'] },
-  { id:'l7', cat:'literatur', title:'Moderne: Joyce, Woolf, Kafka', teaser:'Im frühen 20. Jahrhundert zerbrach die lineare Erzählung – Bewusstsein, Perspektive und Sprachkrise wurden zum Thema.', prompts:['Was verändert sich in der Erzählweise?','Warum Bewusstseinsstrom?'] },
-  { id:'l8', cat:'literatur', title:'Lyrik: Metrum und Reim', teaser:'Gedichte arbeiten mit Klang, Rhythmus und Verdichtung – Form ist hier nicht Schmuck, sondern Bedeutung.', prompts:['Wie wirkt ein Versmaß?','Was leistet der Reim – und wann stört er?'] },
-  { id:'l9', cat:'literatur', title:'Erzählperspektive', teaser:'Wer erzählt, bestimmt, was wir wissen und wem wir glauben – Perspektive ist ein zentrales Werkzeug der Literatur.', prompts:['Was ändert sich mit Ich- vs. Er-Perspektive?','Was ist ein unzuverlässiger Erzähler?'] },
-  { id:'l10', cat:'literatur', title:'Magischer Realismus', teaser:'Wunderbares und Alltägliches stehen gleichberechtigt nebeneinander – eine Erzählweise, die besonders in Lateinamerika wirkmächtig wurde.', prompts:['Was ist das Besondere dieser Strömung?','Warum nutzen Autoren das Wunderbare für politische Themen?'] },
-  { id:'l11', cat:'literatur', title:'Postkoloniale Literatur', teaser:'Literatur nach der Kolonialherrschaft fragt, wie Sprache, Macht und Identität zusammenhängen – und schreibt Gegengeschichten.', prompts:['Welche Fragen stellt postkoloniale Literatur?','Wie wird Sprache zum Machtinstrument?'] },
-  { id:'l12', cat:'literatur', title:'Kriminalliteratur', teaser:'Das Verbrechen als Erzählform: Detektive, Rätsel und die Wiederherstellung von Ordnung faszinieren seit über 150 Jahren.', prompts:['Warum fasziniert das Verbrechen als Erzählform?','Wie hat sich das Genre entwickelt?'] },
+  // Literature
+  { id:'l1', cat:'literatur', title:'The Iliad and the Odyssey', teaser:"Homer's epics tell of war, wandering, and homecoming — and still shape how we tell stories today.", prompts:['What makes Homer relevant today?','What distinguishes an epic from a novel?'] },
+  { id:'l2', cat:'literatur', title:'Sophocles: Antigone', teaser:'A conflict between state law and family duty — the tragedy raises questions that never grow old.', prompts:['Which conflicts define the tragedy?','What is the essence of tragedy?'] },
+  { id:'l3', cat:'literatur', title:"Shakespeare's Sonnets", teaser:'154 sonnets about love, time, and transience — and a form that still challenges poets today.', prompts:['How does a sonnet work?','Why are Shakespeare\'s sonnets so influential?'] },
+  { id:'l4', cat:'literatur', title:'The Birth of the Modern Novel', teaser:'From knightly romance to bourgeois narrative: the novel became the form in which modern societies describe themselves.', prompts:['How did the novel emerge as a bourgeois form?','What makes narrative technique important?'] },
+  { id:'l5', cat:'literatur', title:'Romanticism', teaser:'Longing, nature, inwardness, and the push beyond reason — a movement that changed art and sensibility.', prompts:['What was the Romantic program?','Why is longing a central motif?'] },
+  { id:'l6', cat:'literatur', title:'Realism and Naturalism', teaser:'Literature sought to show reality — first through careful observation, later with scientific ambition and social harshness.', prompts:['What did realist literature want to show?','Where does realism reach its limits?'] },
+  { id:'l7', cat:'literatur', title:'Modernism: Joyce, Woolf, Kafka', teaser:'In the early 20th century linear storytelling broke apart — consciousness, perspective, and the crisis of language became the subject.', prompts:['What changes in narrative technique?','Why the stream of consciousness?'] },
+  { id:'l8', cat:'literatur', title:'Poetry: Meter and Rhyme', teaser:'Poems work with sound, rhythm, and compression — form here is not decoration but meaning.', prompts:['How does meter affect a poem?','What does rhyme achieve — and when does it get in the way?'] },
+  { id:'l9', cat:'literatur', title:'Narrative Perspective', teaser:'Who tells the story determines what we know and whom we trust — perspective is a central tool of literature.', prompts:['What changes with first- vs. third-person narration?','What is an unreliable narrator?'] },
+  { id:'l10', cat:'literatur', title:'Magical Realism', teaser:'The marvelous and the everyday stand side by side — a narrative mode that became especially powerful in Latin America.', prompts:['What is special about this style?','Why do authors use the marvelous for political themes?'] },
+  { id:'l11', cat:'literatur', title:'Postcolonial Literature', teaser:'Literature after colonial rule asks how language, power, and identity are connected — and writes counter-histories.', prompts:['What questions does postcolonial literature raise?','How does language become an instrument of power?'] },
+  { id:'l12', cat:'literatur', title:'Crime Fiction', teaser:'Crime as a narrative form: detectives, puzzles, and the restoration of order have fascinated readers for over 150 years.', prompts:['Why is crime such a fascinating narrative form?','How has the genre evolved?'] },
 
-  // Sprachen
-  { id:'s1', cat:'sprachen', title:'IPA und Lautschrift', teaser:'Das internationale phonetische Alphabet beschreibt jeden Laut eindeutig – unabhängig davon, wie eine Sprache ihn schreibt.', prompts:['Warum reicht normale Schrift nicht für Laute?','Wie liest man ein IPA-Zeichen?'] },
-  { id:'s2', cat:'sprachen', title:'Sprachfamilien', teaser:'Deutsch, Englisch, Persisch und Hindi sind miteinander verwandt – Sprachvergleich rekonstruiert gemeinsame Ursprünge.', prompts:['Wie verwandt sind Deutsch, Englisch und Persisch?','Was verrät Sprachvergleich über Geschichte?'] },
-  { id:'s3', cat:'sprachen', title:'Kasus', teaser:'Fälle zeigen, welche Rolle ein Wort im Satz spielt – wer handelt, wer betroffen ist, wem etwas gehört.', prompts:['Was leisten Fälle in einer Sprache?','Warum verliert Deutsch manche Kasus?'] },
-  { id:'s4', cat:'sprachen', title:'Aspekt und Tempus', teaser:'Zeit und Aspekt sind nicht dasselbe: Tempus verortet ein Ereignis, Aspekt beschreibt, wie es abläuft.', prompts:['Was unterscheidet Zeit und Aspekt?','Warum ist Aspekt für Lernende schwer?'] },
-  { id:'s5', cat:'sprachen', title:'Wortstellung und Sprachtypologie', teaser:'Ob ein Satz Subjekt-Verb-Objekt oder anders aufgebaut ist, verrät viel über den Bau einer Sprache.', prompts:['Warum ist SOV vs. SVO wichtig?','Was sagt Wortstellung über Sprachbau?'] },
-  { id:'s6', cat:'sprachen', title:'Sprachwandel', teaser:'Sprachen verändern sich ständig – durch Kontakt, Innovation und Gebrauch. Wandel ist kein Verfall.', prompts:['Wie entstehen neue Wörter?','Warum ist Sprachwandel kein Verfall?'] },
-  { id:'s7', cat:'sprachen', title:'Soziolinguistik', teaser:'Wie wir sprechen, sagt auch, wer wir sind – Sprache markiert Zugehörigkeit, Schicht und Region.', prompts:['Wie hängt Sprache mit Identität zusammen?','Was ist ein Soziolekt?'] },
-  { id:'s8', cat:'sprachen', title:'Zweitspracherwerb', teaser:'Erwachsene lernen Sprachen anders als Kinder – und manche Fehler halten sich erstaunlich hartnäckig.', prompts:['Warum bleiben Fehler manchmal hartnäckig?','Was hilft wirklich beim Sprachenlernen?'] },
-  { id:'s9', cat:'sprachen', title:'Etymologie', teaser:'Wortgeschichten führen durch Kultur, Handel und Migration – und zeigen, wie eng Sprachen verbunden sind.', prompts:['Woher kommen Wörter?','Was verraten Wortgeschichten über Kultur?'] },
-  { id:'s10', cat:'sprachen', title:'Metaphern und Denken', teaser:'Wir denken oft in Bildern: „Zeit ist Geld“, „Argumente sind Kriege“ – Metaphern prägen, wie wir die Welt verstehen.', prompts:['Warum denken wir in Bildern?','Was ist eine konzeptuelle Metapher?'] },
-  { id:'s11', cat:'sprachen', title:'Pragmatik und Höflichkeit', teaser:'Was gesagt wird, ist nicht immer, was gemeint ist – Höflichkeit, Ironie und Kontext steuern die Bedeutung.', prompts:['Warum sagt man nicht immer, was man meint?','Wie funktioniert indirekte Kommunikation?'] },
-  { id:'s12', cat:'sprachen', title:'Gebärdensprachen', teaser:'Gebärdensprachen sind vollwertige Sprachen mit eigener Grammatik – sie nutzen Raum, Handform und Mimik.', prompts:['Warum sind Gebärdensprachen vollwertige Sprachen?','Wie funktioniert Grammatik im Raum?'] }
+  // Languages
+  { id:'s1', cat:'sprachen', title:'IPA and Phonetic Transcription', teaser:'The International Phonetic Alphabet describes every sound precisely — regardless of how a language spells it.', prompts:['Why is normal spelling not enough for sounds?','How do you read an IPA symbol?'] },
+  { id:'s2', cat:'sprachen', title:'Language Families', teaser:'German, English, Persian, and Hindi are related — comparing languages reconstructs shared origins.', prompts:['How related are German, English, and Persian?','What does language comparison reveal about history?'] },
+  { id:'s3', cat:'sprachen', title:'Grammatical Case', teaser:'Cases show what role a word plays in a sentence — who acts, who is affected, to whom something belongs.', prompts:['What do cases do in a language?','Why is German losing some case distinctions?'] },
+  { id:'s4', cat:'sprachen', title:'Aspect and Tense', teaser:'Time and aspect are not the same: tense locates an event, aspect describes how it unfolds.', prompts:['What is the difference between tense and aspect?','Why is aspect hard for learners?'] },
+  { id:'s5', cat:'sprachen', title:'Word Order and Language Typology', teaser:'Whether a sentence is built as subject-verb-object or differently reveals a lot about a language\'s structure.', prompts:['Why does SOV vs. SVO matter?','What does word order tell us about language structure?'] },
+  { id:'s6', cat:'sprachen', title:'Language Change', teaser:'Languages are always changing — through contact, innovation, and use. Change is not decay.', prompts:['How do new words emerge?','Why is language change not decay?'] },
+  { id:'s7', cat:'sprachen', title:'Sociolinguistics', teaser:'How we speak also signals who we are — language marks belonging, class, and region.', prompts:['How is language connected to identity?','What is a sociolect?'] },
+  { id:'s8', cat:'sprachen', title:'Second Language Acquisition', teaser:'Adults learn languages differently from children — and some errors are remarkably persistent.', prompts:['Why do some errors persist?','What actually helps when learning a language?'] },
+  { id:'s9', cat:'sprachen', title:'Etymology', teaser:'Word histories lead through culture, trade, and migration — and show how closely languages are connected.', prompts:['Where do words come from?','What do word histories reveal about culture?'] },
+  { id:'s10', cat:'sprachen', title:'Metaphors and Thought', teaser:'We often think in images: "time is money", "arguments are war" — metaphors shape how we understand the world.', prompts:['Why do we think in images?','What is a conceptual metaphor?'] },
+  { id:'s11', cat:'sprachen', title:'Pragmatics and Politeness', teaser:'What is said is not always what is meant — politeness, irony, and context shape meaning.', prompts:['Why don\'t we always say what we mean?','How does indirect communication work?'] },
+  { id:'s12', cat:'sprachen', title:'Sign Languages', teaser:'Sign languages are fully fledged languages with their own grammar — they use space, handshape, and facial expression.', prompts:['Why are sign languages fully fledged languages?','How does grammar work in space?'] }
 ];
 
 const STORAGE_KEY = 'tagesthema.v1';
@@ -327,7 +327,7 @@ function randomTopic(cat, avoidId){
 function renderChips(){
   const nav = document.getElementById('chips');
   nav.innerHTML = '';
-  const all = [{id:'alle', name:'Alle'}].concat(CATEGORIES);
+  const all = [{id:'alle', name:'All'}].concat(CATEGORIES);
   all.forEach(cat => {
     const b = document.createElement('button');
     b.className = 'chip';
@@ -366,30 +366,30 @@ function renderCard(topic, animate){
   const links = document.getElementById('links');
   links.innerHTML = '';
   const wiki = document.createElement('a');
-  wiki.href = 'https://de.wikipedia.org/w/index.php?search=' + encodeURIComponent(topic.title);
+  wiki.href = 'https://en.wikipedia.org/w/index.php?search=' + encodeURIComponent(topic.title);
   wiki.target = '_blank';
   wiki.rel = 'noopener';
-  wiki.textContent = 'Auf Wikipedia nachlesen →';
+  wiki.textContent = 'Read on Wikipedia →';
   links.appendChild(wiki);
 
   const yt = document.createElement('a');
-  yt.href = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(topic.title + ' erklärt');
+  yt.href = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(topic.title + ' explained');
   yt.target = '_blank';
   yt.rel = 'noopener';
-  yt.textContent = 'Videos dazu →';
+  yt.textContent = 'Watch videos →';
   links.appendChild(yt);
 
   const dateLabel = document.getElementById('dateLabel');
   if(mode === 'daily'){
     const now = new Date();
-    dateLabel.textContent = 'Thema des Tages · ' + now.toLocaleDateString('de-DE', {day:'numeric', month:'long'});
+    dateLabel.textContent = "Today's topic · " + now.toLocaleDateString('en-US', {day:'numeric', month:'long'});
   }else{
-    dateLabel.textContent = 'Zufallsthema';
+    dateLabel.textContent = 'Random topic';
   }
 
   const notes = document.getElementById('notes');
   notes.value = state.notes[topic.id] || '';
-  notes.placeholder = 'Was nehme ich mit? Welche Frage bleibt offen?';
+  notes.placeholder = 'What do I take away? Which question remains open?';
 
   updateLearnedButton();
 
@@ -405,7 +405,7 @@ function updateLearnedButton(){
   const btn = document.getElementById('learned');
   if(!currentTopic) return;
   const isLearned = !!state.learned[currentTopic.id];
-  btn.textContent = isLearned ? 'Gelernt ✓ – entfernen' : 'Als gelernt markieren';
+  btn.textContent = isLearned ? 'Learned ✓ – undo' : 'Mark as learned';
   btn.classList.toggle('done', isLearned);
 }
 
@@ -471,7 +471,7 @@ function renderHistory(){
   if(!entries.length){
     const li = document.createElement('li');
     li.className = 'empty';
-    li.textContent = 'Noch nichts markiert. Das erste Thema wartet oben.';
+    li.textContent = 'Nothing marked yet. The first topic is waiting above.';
     ul.appendChild(li);
     return;
   }
@@ -483,7 +483,7 @@ function renderHistory(){
     const date = document.createElement('span');
     date.className = 'h-date';
     const d = new Date(e.date + 'T12:00:00');
-    date.textContent = d.toLocaleDateString('de-DE', {day:'2-digit', month:'2-digit', year:'numeric'});
+    date.textContent = d.toLocaleDateString('en-US', {day:'2-digit', month:'2-digit', year:'numeric'});
     li.appendChild(title);
     li.appendChild(date);
     ul.appendChild(li);

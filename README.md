@@ -1,38 +1,38 @@
-# TagesThema
+# DailyTopic
 
-Kleine Lern-App: jeden Tag ein anderes Thema aus sechs Bereichen. Läuft komplett lokal im Browser, ohne Konto und ohne Server.
+A small learning app: one random topic per day across six areas. Runs entirely in the browser, no account, no server.
 
-## Starten
+## Run
 
-Einfach `index.html` im Browser öffnen. Fertig.
+Just open `index.html` in a browser.
 
-Für Handy/Tablet im selben WLAN:
+For phone/tablet on the same Wi‑Fi:
 
 ```bash
 ./start.sh
 ```
 
-Dann die angezeigte Adresse am Handy öffnen und optional „Zum Startbildschirm hinzufügen“.
+Then open the shown address on your phone and optionally “Add to Home Screen”.
 
-## Funktionen
+## Features
 
-- **Thema des Tages:** pro Kalendertag ein festes Zufallsthema (ändert sich erst am nächsten Tag)
-- **Neues Thema:** zusätzlich jederzeit ein Zufallsthema ziehen
-- **Kategorien:** Geschichte, Philosophie, Naturwissenschaften, Psychologie, Literatur, Sprachen
-- **Als gelernt markieren** mit Serie (Streak) und Fortschritt pro Kategorie
-- **Notizen** pro Thema, gespeichert im Browser (localStorage)
-- **Links** zu Wikipedia und Videos für jedes Thema
+- **Today's topic:** a fixed random topic per calendar day (changes only the next day)
+- **New topic:** draw another random topic anytime
+- **Categories:** History, Philosophy, Natural Sciences, Psychology, Literature, Languages
+- **Mark as learned** with a streak and progress per category
+- **Notes** per topic, saved in the browser (localStorage)
+- **Links** to Wikipedia and videos for each topic
 
-## Themen erweitern
+## Add topics
 
-In `index.html` im `TOPICS`-Array ergänzen:
+In `index.html`, add an entry to the `TOPICS` array:
 
 ```js
 { id:'g13', cat:'geschichte', title:'…', teaser:'…', prompts:['…','…'] }
 ```
 
-`cat` muss eine der IDs aus `CATEGORIES` sein. `id` muss eindeutig bleiben.
+`cat` must be one of the IDs from `CATEGORIES`. `id` must stay unique.
 
-## Hinweis
+## Note
 
-Die Daten liegen nur auf dem jeweiligen Gerät/Browser. Löschen der Browserdaten setzt auch die Lernliste zurück.
+Data stays only on the device/browser. Clearing browser data also resets the learning history.
